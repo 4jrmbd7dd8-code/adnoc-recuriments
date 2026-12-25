@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADNOC TalentMatch AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f8;color:#14283d}
+header{background:#071c32;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#39b9aa}
+nav button{background:transparent;color:white;border:1px solid #557087;padding:11px 15px;border-radius:7px;margin:3px;cursor:pointer}
+nav button.active{background:#168c85}
+.hero{background:linear-gradient(120deg,#071c32,#164565);color:white;padding:55px 7%}
+.hero small{letter-spacing:3px;color:#80d5ca}
+.hero h1{font-size:38px;margin:14px 0}
+.hero p{color:#c6d8e2;line-height:1.7}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{background:white;padding:25px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 15px #14283d0d}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-size:13px;font-weight:bold;display:block;margin-top:12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfe6;border-radius:7px;margin:7px 0 10px;font-size:14px;background:white}
+textarea{min-height:90px}
+.primary{background:#087e80;color:white;border:0;padding:13px 20px;border-radius:7px;cursor:pointer;font-weight:bold;margin-top:12px}
+.secondary{background:#e9f0f4;color:#173b52;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}
+.stat{background:#edf5f6;padding:18px;border-radius:10px}
+.stat strong{font-size:28px;display:block;color:#087e80}
+.candidate{border:1px solid #e1e8ed;padding:17px;border-radius:10px;margin:12px 0}
+.score{font-size:24px;color:#07836c;font-weight:bold}
+.tag{background:#e6f4f1;color:#087d69;padding:5px 9px;border-radius:20px;font-size:11px}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#7a8996;font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">TALENTMATCH <span>AI</span></div>
+ <nav>
+  <button id="appBtn" class="active" onclick="show('app')">Applicant Portal</button>
+  <button id="managerBtn" onclick="show('manager')">Manager Portal</button>
+ </nav>
+</header>
+
+<section class="hero">
+ <small>WORKFORCE INTELLIGENCE PLATFORM</small>
+ <h1>The right talent.<br>The right project. The right match.</h1>
+ <p>Connecting skills, experience and opportunities through intelligent talent matching.</p>
+</section>
+
+<main class="container">
+
+<section id="app">
+ <div class="card">
+  <h2>Welcome to the Applicant Portal</h2>
+  <p>Build your professional profile and apply for opportunities.</p>
+  <form id="applicationForm">
+   <div class="grid">
+    <div><label>Full Name *</label><input id="name" required placeholder="Your full name"></div>
+    <div><label>Email Address *</label><input id="email" type="email" required placeholder="Your email"></div>
+    <div><label>Applicant Type</label>
+     <select id="type">
+      <option>External Candidate</option>
+      <option>Internal Employee</option>
+     </select>
+    </div>
+    <div><label>Years of Experience *</label><input id="experience" type="number" min="0" required></div>
+   </div>
+   <label>Technical and Professional Skills *</label>
+   <input id="skills" required placeholder="Engineering, safety, offshore operations...">
+   <label>Qualifications and Certifications</label>
+   <input id="certs" placeholder="Engineering degree, PMP, NEBOSH...">
+   <label>Availability</label>
+   <select id="availability">
+    <option>Available now</option>
+    <option>Within 2 weeks</option>
+    <option>Within 1 month</option>
+    <option>Not currently available</option>
+   </select>
+   <label>Relevant Project Experience</label>
+   <textarea id="details" placeholder="Describe your experience and achievements"></textarea>
+   <button class="primary" type="submit">Submit Application</button>
+  </form>
+  <p id="success" style="display:none;color:green">Application submitted in this demonstration!</p>
+ </div>
+
+ <div class="card">
+  <h2>Available Opportunities</h2>
+  <div class="candidate"><b>Offshore Engineering Project</b><p>Engineering · Offshore · Safety</p><span class="tag">Project opportunity</span></div>
+  <div class="candidate"><b>HSE Improvement Programme</b><p>Health and Safety · Risk Management</p><span class="tag">Project opportunity</span></div>
+  <div class="candidate"><b>Digital Transformation</b><p>Technology · Data · Innovation</p><span class="tag">Project opportunity</span></div>
+ </div>
+</section>
+
+<section id="manager" class="hidden">
+ <div class="card">
+  <h2>Manager Dashboard</h2>
+  <p>Recruitment overview and talent intelligence.</p>
+  <div class="grid">
+   <div class="stat"><strong id="total">0</strong>Applications received</div>
+   <div class="stat"><strong id="shortlisted">0</strong>Shortlisted candidates</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Project Requirements</h2>
+  <label>Select Project</label>
+  <select id="project">
+   <option>Offshore Engineering Project</option>
+   <option>HSE Improvement Programme</option>
+   <option>Digital Transformation</option>
+  </select>
+  <label>Required Skills</label>
+  <input id="requirements" value="engineering, offshore, safety, project management">
+  <button class="primary" onclick="render()">Analyse Candidates</button>
+ </div>
+
+ <div class="card">
+  <h2>Candidate Matching Results</h2>
+  <p>Compare applicants against project requirements.</p>
+  <div id="results">No applications received yet.</div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ADNOC TalentMatch AI · Independent concept prototype · Not an official ADNOC platform
+</footer>
+
+<script>
+let applicants=[];
+let decisions={};
+
+function show(page){
+ document.getElementById('app').classList.toggle('hidden',page!=='app');
+ document.getElementById('manager').classList.toggle('hidden',page!=='manager');
+ document.getElementById('appBtn').classList.toggle('active',page==='app');
+ document.getElementById('managerBtn').classList.toggle('active',page==='manager');
+ if(page==='manager')render();
+}
+
+document.getElementById('applicationForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ applicants.push({
+  id:Date.now(),
+  name:document.getElementById('name').value,
+  email:document.getElementById('email').value,
+  type:document.getElementById('type').value,
+  experience:Number(document.getElementById('experience').value),
+  skills:document.getElementById('skills').value,
+  certs:document.getElementById('certs').value,
+  availability:document.getElementById('availability').value,
+  details:document.getElementById('details').value
+ });
+ document.getElementById('success').style.display='block';
+ this.reset();
+ render();
+});
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function render(){
+ document.getElementById('total').textContent=applicants.length;
+ document.getElementById('shortlisted').textContent=
+ Object.values(decisions).filter(x=>x==='Shortlisted').length;
+
+ let req=document.getElementById('requirements').value
+ .toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+
+ let ranked=applicants.map(c=>{
+  let matched=req.filter(x=>c.skills.toLowerCase().includes(x));
+  let skillScore=req.length?matched.length/req.length:0;
+  let score=Math.round(skillScore*70+
+   Math.min(c.experience/10,1)*20+
+   (c.availability==='Available now'?10:5));
+  return {...c,matched,score};
+ }).sort((a,b)=>b.score-a.score);
+
+ document.getElementById('results').innerHTML=ranked.length?
+ ranked.map(c=>`
+ <div class="candidate">
+  <div style="display:flex;justify-content:space-between;gap:10px">
+   <div><h3>${safe(c.name)}</h3>
+   <small>${safe(c.type)} · ${c.experience} years experience</small></div>
+   <div class="score">${c.score}/100</div>
+  </div>
+  <p><b>Skills:</b> ${safe(c.skills)}</p>
+  <p><b>Qualifications:</b> ${safe(c.certs||'Not provided')}</p>
+  <p><b>Matched skills:</b> ${c.matched.map(safe).join(', ')||'None identified'}</p>
+  <p><b>Availability:</b> ${safe(c.availability)}</p>
+  <p><b>Experience:</b> ${safe(c.details||'Not provided')}</p>
+  <button class="secondary" onclick="decide(${c.id})">Shortlist</button>
+  <p>${decisions[c.id]||'Awaiting manager review'}</p>
+ </div>`).join(''):
+ 'No applications received yet.';
+}
+
+function decide(id){
+ decisions[id]='Shortlisted';
+ render();
+}
+</script>
+</body>
+</html>
